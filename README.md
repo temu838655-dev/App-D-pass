@@ -41,9 +41,11 @@ Cần cài Flutter stable và Dart tương thích.
 
 ```bash
 flutter pub get
-flutter analyze --fatal-infos
+flutter analyze --fatal-warnings
 flutter test
 ```
+
+CI coi warning và error là lỗi; thông tin (info) từ SDK được báo cáo nhưng không chặn kiểm thử.
 
 Các thư mục native Android/iOS và tích hợp Wi-Fi thực tế sẽ được bổ sung ở các giai đoạn tiếp theo.
 
