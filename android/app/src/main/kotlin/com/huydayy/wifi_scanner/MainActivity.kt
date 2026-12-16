@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.SystemClock
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.embedding.android.FlutterActivity
@@ -67,7 +68,7 @@ class MainActivity : FlutterActivity() {
             result.error("permission_denied", "Android từ chối quyền quét Wi-Fi.", null)
             return
         }
-        val nowMicros = System.currentTimeMillis() * 1000L
+        val nowMicros = SystemClock.elapsedRealtimeNanos() / 1000L
         val networks = try {
             wifiManager.scanResults.map { item ->
                 mapOf(
