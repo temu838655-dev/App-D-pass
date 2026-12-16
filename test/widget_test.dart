@@ -35,6 +35,7 @@ void main() {
     await tester.tap(scannerDestination);
     await tester.pumpAndSettle();
 
-    expect(find.text('Chưa bắt đầu quét'), findsOneWidget);
+    expect(find.text('Sẵn sàng kiểm tra mạng Wi-Fi lân cận.'), findsOneWidget);
+    expect(find.text('Quét Wi-Fi'), findsWidgets);
   });
 }
