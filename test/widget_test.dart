@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:huydayy_wifi_scanner/app.dart';
 
@@ -13,7 +14,11 @@ void main() {
   testWidgets('Có thể chuyển đến màn hình Wordlist', (tester) async {
     await tester.pumpWidget(const HuyDayyWifiScannerApp());
 
-    await tester.tap(find.text('Wordlist'));
+    final wordlistDestination = find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Wordlist'),
+    );
+    await tester.tap(wordlistDestination);
     await tester.pumpAndSettle();
 
     expect(find.text('Kho mật khẩu Wordlist'), findsOneWidget);
@@ -23,7 +28,11 @@ void main() {
   testWidgets('Có thể mở màn hình quét Wi-Fi', (tester) async {
     await tester.pumpWidget(const HuyDayyWifiScannerApp());
 
-    await tester.tap(find.text('Quét Wi-Fi'));
+    final scannerDestination = find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Quét Wi-Fi'),
+    );
+    await tester.tap(scannerDestination);
     await tester.pumpAndSettle();
 
     expect(find.text('Chưa bắt đầu quét'), findsOneWidget);
