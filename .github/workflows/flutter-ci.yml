@@ -43,10 +43,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Cài Gradle 9.3.1
+      - name: Cài Gradle 9.5.0
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.3.1'
+          gradle-version: '9.5.0'
       - name: Cài Flutter stable
         uses: subosito/flutter-action@v2
         with:
