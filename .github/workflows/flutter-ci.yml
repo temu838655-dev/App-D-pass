@@ -1,0 +1,37 @@
+name: Flutter CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'phase-1/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    name: Phân tích mã và kiểm thử Flutter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Lấy dependencies
+        run: flutter pub get
+
+      - name: Phân tích tĩnh
+        run: flutter analyze --fatal-infos
+
+      - name: Chạy kiểm thử
+        run: flutter test --reporter expanded
