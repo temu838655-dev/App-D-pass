@@ -18,34 +18,15 @@
 
 Ứng dụng không bẻ khóa WPA/WPA2/WPA3, không tự động thử hàng loạt mật khẩu lên mạng không thuộc quyền quản lý của người dùng.
 
-## Cấu trúc
-
-```text
-lib/
-  app.dart
-  main.dart
-  core/theme/
-  features/
-    dashboard/
-    scanner/
-    security/
-    wordlist/
-    recovery/
-test/
-.github/workflows/
-```
-
 ## Chạy dự án
-
-Cần cài Flutter stable và Dart tương thích.
 
 ```bash
 flutter pub get
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
 ```
 
-CI sử dụng mã thoát mặc định của Flutter Analyzer: warning và error làm job thất bại; các thông báo info được ghi nhận nhưng không tự động nâng thành lỗi.
+CI cho phép các thông báo mức info của Flutter SDK nhưng vẫn giữ cảnh báo và lỗi phân tích là điều kiện cần sửa.
 
 Các thư mục native Android/iOS và tích hợp Wi-Fi thực tế sẽ được bổ sung ở các giai đoạn tiếp theo.
 
