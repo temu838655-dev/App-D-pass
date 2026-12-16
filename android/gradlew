@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Thin launcher: CI installs the pinned Gradle distribution before invoking Flutter.
+# For local builds, install Gradle 8.9 and ensure the 'gradle' command is on PATH.
+exec gradle "$@"
